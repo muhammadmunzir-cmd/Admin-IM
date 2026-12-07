@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+
+<html lang="ms"><head><meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<title>INDEC – Insight Development Centre</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f4f8f8;--surface:#fff;--text:#10262d;--muted:#566d74;--teal:#0a9cac;--teal-t:#077b88;--ink:#0b2c35;--line:#d6e2e4;--chip:#e0f2f4;--amber:#d9962b}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0a1a20;--surface:#10272f;--text:#e9f2f4;--muted:#9bb3ba;--teal:#2cc3d0;--teal-t:#4fd2dd;--ink:#06141a;--line:#1f3d47;--chip:#15353f}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0a1a20;--surface:#10272f;--text:#e9f2f4;--muted:#9bb3ba;--teal:#2cc3d0;--teal-t:#4fd2dd;--ink:#06141a;--line:#1f3d47;--chip:#15353f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,Arial,sans-serif;line-height:1.65}
+h1,h2,h3{font-family:Georgia,'Times New Roman',serif;line-height:1.15;margin:0}
+.mono,.sec,.code{font-family:ui-monospace,Consolas,Menlo,monospace}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header.nav{position:sticky;top:0;z-index:30;background:var(--surface);border-bottom:1px solid var(--line)}
+header.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+header.nav img{height:34px;display:block}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) header.nav img{filter:brightness(1.3)}}
+header.nav nav{display:flex;gap:24px;align-items:center}
+header.nav a{color:var(--text);text-decoration:none;font-weight:600;font-size:14px}
+header.nav a:hover{color:var(--teal-t)}
+.btn{display:inline-block;padding:13px 26px;border-radius:6px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:15px;font-family:inherit}
+.btn.p{background:var(--teal);color:#fff}
+.btn.o{border:2px solid var(--ink);color:var(--text);background:transparent}
+header.nav a.btn{padding:10px 20px;font-size:14px;color:#fff}
+@media(max-width:860px){header.nav nav a:not(.btn){display:none}}
+.hero{background:linear-gradient(180deg,var(--surface),var(--bg));border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:50px;align-items:center;padding-top:80px;padding-bottom:80px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;padding-top:50px;padding-bottom:50px}}
+.eyebrow{font-family:ui-monospace,Consolas,monospace;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--teal-t);font-weight:700;margin-bottom:16px}
+.hero h1{font-size:clamp(34px,5vw,58px);margin-bottom:20px}
+.hero p{font-size:18px;color:var(--muted);max-width:560px;margin:0 0 28px}
+.hero .btn{margin:0 10px 10px 0}
+.stat{background:var(--ink);color:#fff;border-radius:10px;padding:34px;border-top:6px solid var(--teal)}
+.stat .eyebrow{color:#7fe0e8}
+.stat b{display:block;font-family:Georgia,serif;font-size:56px;margin:6px 0}
+.stat p{color:#b9d3d8;font-size:15px;margin:0 0 14px}
+.stat small{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:#8fb3ba}
+section{padding:84px 0}
+section.alt{background:var(--surface);border-block:1px solid var(--line)}
+.sec{color:var(--teal-t);font-size:13px;font-weight:700;letter-spacing:2px;margin-bottom:10px}
+h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:12px}
+.sub{color:var(--muted);max-width:660px;margin:0 0 38px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:44px}
+@media(max-width:800px){.two{grid-template-columns:1fr}}
+.vm p{margin:0 0 14px}
+.vm b{color:var(--teal-t)}
+.prin{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.prin li{display:flex;gap:16px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:8px;padding:16px 18px}
+.prin i{font-style:normal;font-family:ui-monospace,Consolas,monospace;color:var(--teal-t);font-weight:700}
+.prin b{display:block}.prin span{font-size:14px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:28px}
+.card.core{border-top:5px solid var(--teal)}
+.card .code{font-size:12px;color:var(--teal-t);font-weight:700;letter-spacing:1px}
+.card h3{font-size:24px;margin:6px 0 8px}
+.card>p{margin:0 0 14px;color:var(--muted);font-size:15px}
+.card ul{margin:0;padding-left:18px;font-size:14.5px}
+.card .tag{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;background:var(--chip);color:var(--teal-t);padding:3px 10px;border-radius:4px}
+.card h3.s{font-size:19px}
+.card .fit{font-size:13px;color:var(--teal-t);font-weight:600;margin-top:10px}
+.stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;margin-top:34px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+.stages div{padding:24px;border-right:1px solid var(--line)}
+.stages h3{font-size:18px;margin:4px 0}.stages p{margin:0;font-size:14px;color:var(--muted)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);font-weight:600;cursor:pointer;font-family:inherit}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+input,select,textarea{font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--text);width:100%}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+.tools input{flex:1;min-width:200px;width:auto}.tools select{display:none}
+#list{display:grid;gap:14px}
+.paper{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--teal);border-radius:8px;padding:22px;display:flex;gap:18px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.paper h4{font-family:Georgia,serif;margin:8px 0 4px;font-size:20px;line-height:1.3}
+.paper .meta{font-size:12.5px;color:var(--muted);font-family:ui-monospace,Consolas,monospace}
+.paper p{margin:6px 0 0;font-size:14px;color:var(--muted);max-width:680px}
+.tag{background:var(--chip);color:var(--teal-t);font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:4px;letter-spacing:.5px;text-transform:uppercase;margin-right:8px}
+.acts{display:flex;gap:8px}
+.acts a,.acts button{font-size:13px;padding:9px 18px;border-radius:6px;font-weight:700;text-decoration:none;cursor:pointer;border:1px solid var(--ink);background:var(--ink);color:#fff;font-family:inherit}
+.acts button.del{background:transparent;color:#c33;border-color:#c33}
+.empty{text-align:center;color:var(--muted);padding:44px;border:2px dashed var(--line);border-radius:10px}
+#admin{display:none;margin-bottom:30px;border-radius:10px;padding:26px;background:var(--surface);border:1px solid var(--amber);border-left:5px solid var(--amber)}
+#admin h3{margin:0 0 4px;font-size:22px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.form .full{grid-column:1/-1}
+@media(max-width:600px){.form{grid-template-columns:1fr}}
+#msg{font-size:14px;margin-top:10px;color:var(--teal-t)}
+.donate{background:var(--ink);color:#fff;border-radius:10px;padding:30px;margin-top:20px}
+.donate li{margin:6px 0;color:#c9dde1}.donate code{font-size:13px;color:#7fe0e8}
+.cl dl{margin:0;display:grid;gap:14px}
+.cl dt{font-family:ui-monospace,Consolas,monospace;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--teal-t);font-weight:700}
+.cl dd{margin:0}
+.cf{display:grid;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:26px}
+.cf label{font-size:13px;font-weight:600}
+footer{background:var(--ink);color:#a9c5cb;padding:36px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+footer img{height:34px;display:block}
+
+.brand{display:flex;flex-direction:column;line-height:1.1;text-decoration:none}
+.brand b{font-size:24px;font-weight:900;letter-spacing:.5px;color:var(--teal-t)}
+.brand small{font-size:11px;color:var(--muted);letter-spacing:.5px;font-weight:600}
+.logocard{width:100%;max-width:300px;border-radius:12px;display:block;margin:0 0 22px}
+#cmsg{font-size:14px;margin-top:4px}
+</style></head><body>
+<header class="nav"><div class="wrap"><a aria-label="INDEC" class="brand" href="#utama"><b>INDEC</b><small>Insight Development Centre</small></a>
+<nav><a href="#tentang">Tentang</a><a href="#bidang">Bidang Kajian</a><a href="#kaedah">Kaedah</a><a href="#penerbitan">Penerbitan</a><a href="#sertai">Sertai Kami</a><a href="#hubungi">Hubungi</a><a class="btn p" href="#hubungi">Bekerjasama</a></nav></div></header>
+<div class="hero" id="utama"><div class="wrap">
+<div><div class="eyebrow" data-c="utama.1">Insight Development Centre · Kajian Dasar Ekonomi</div>
+<h1 data-c="utama.2">Kajian dasar ekonomi yang berpijak pada bukti.</h1>
+<p data-c="utama.3">INDEC menjalankan penyelidikan dasar dalam bidang ekonomi, pendidikan dan alam sekitar. Kami menggabungkan pelbagai kaedah kajian untuk memberi gambaran yang lengkap kepada pembuat dasar dan masyarakat.</p>
+<a class="btn p" data-c="utama.4" href="#penerbitan">Baca penerbitan</a><a class="btn o" data-c="utama.5" href="#hubungi">Cadangkan topik kajian</a></div>
+<div class="stat"><div class="eyebrow" data-c="utama.6">Dapatan terkini · Contoh</div><b data-c="utama.7">RM 1,180</b><p data-c="utama.8">Purata perbelanjaan bulanan isi rumah responden untuk makanan, meningkat berbanding tinjauan tahun lalu.</p><small data-c="utama.9">Kertas Dasar INDEC/2026/04 · n = 1,240 isi rumah</small></div>
+</div></div>
+<section id="tentang"><div class="wrap"><div class="sec" data-c="tentang.1">§1 TENTANG KAMI</div><h2 data-c="tentang.2">Insight Development Centre</h2>
+<p class="sub" data-c="tentang.3">INDEC ialah pertubuhan bukan kerajaan yang memberi tumpuan kepada kajian dasar, khususnya dasar ekonomi. Kami menghimpunkan penyelidik, ahli ekonomi dan sukarelawan untuk menghasilkan kajian yang boleh digunakan dalam membuat keputusan.</p>
+<div class="two"><div class="vm"><img alt="Logo INDEC, Empowering Nation" class="logocard" src="images/logo.jpg"/><p><b data-c="tentang.4">Visi:</b> <span data-c="tentang.5">Memperkasa negara melalui dasar yang dibina atas bukti dan data.</span></p><p><b data-c="tentang.6">Misi:</b> <span data-c="tentang.7">Menghasilkan kajian dasar yang berkualiti, mengemukakan cadangan yang praktikal, dan berkongsi dapatan secara terbuka.</span></p></div>
+<ul class="prin"><li><i data-c="tentang.8">01</i><div><b data-c="tentang.9">Bebas</b><span data-c="tentang.10">Dapatan kajian tidak dipengaruhi oleh kepentingan penaja.</span></div></li><li><i data-c="tentang.11">02</i><div><b data-c="tentang.12">Telus</b><span data-c="tentang.13">Kaedah dan sumber data dinyatakan dengan jelas dalam setiap laporan.</span></div></li><li><i data-c="tentang.14">03</i><div><b data-c="tentang.15">Beretika</b><span data-c="tentang.16">Privasi responden dilindungi dalam setiap peringkat kajian.</span></div></li><li><i data-c="tentang.17">04</i><div><b data-c="tentang.18">Berimpak</b><span data-c="tentang.19">Setiap kajian disertakan cadangan dasar yang boleh dilaksanakan.</span></div></li></ul></div>
+</div></section>
+<section class="alt" id="bidang"><div class="wrap"><div class="sec" data-c="bidang.1">§2 BIDANG KAJIAN</div><h2 data-c="bidang.2">Tiga bidang utama</h2>
+<p class="sub" data-c="bidang.3">Ekonomi menjadi teras kajian kami. Pendidikan dan alam sekitar dikaji dari sudut kesannya terhadap pembangunan ekonomi dan kesejahteraan rakyat.</p>
+<div class="cards">
+<div class="card core"><div class="code" data-c="bidang.4">BK-01 · TERAS</div><h3 data-c="bidang.5">Ekonomi</h3><p data-c="bidang.6">Kajian dasar tentang kos sara hidup, pasaran buruh dan pendapatan isi rumah.</p><ul><li data-c="bidang.7">Kos sara hidup dan inflasi</li><li data-c="bidang.8">Pekerja gig dan pasaran buruh</li><li data-c="bidang.9">Subsidi bersasar dan perlindungan sosial</li><li data-c="bidang.10">Perusahaan kecil dan sederhana (PKS)</li></ul></div>
+<div class="card"><div class="code" data-c="bidang.11">BK-02</div><h3 data-c="bidang.12">Pendidikan</h3><p data-c="bidang.13">Hubungan antara pendidikan, kemahiran dan peluang ekonomi.</p><ul><li data-c="bidang.14">Jurang pencapaian dan keciciran</li><li data-c="bidang.15">Pendidikan teknikal (TVET)</li><li data-c="bidang.16">Akses pembelajaran digital</li></ul></div>
+<div class="card"><div class="code" data-c="bidang.17">BK-03</div><h3 data-c="bidang.18">Alam sekitar</h3><p data-c="bidang.19">Kesan isu alam sekitar terhadap komuniti dan ekonomi.</p><ul><li data-c="bidang.20">Risiko banjir dan kos pemulihan</li><li data-c="bidang.21">Peralihan tenaga</li><li data-c="bidang.22">Ekonomi hijau</li></ul></div>
+</div></div></section>
+<section id="kaedah"><div class="wrap"><div class="sec" data-c="kaedah.1">§3 KAEDAH KAJIAN</div><h2 data-c="kaedah.2">Pelbagai kaedah, satu gambaran lengkap</h2>
+<p class="sub" data-c="kaedah.3">Setiap soalan dasar memerlukan kaedah yang sesuai. Kami menggabungkan kaedah kuantitatif dan kualitatif supaya angka disokong oleh pengalaman sebenar rakyat.</p>
+<div class="cards">
+<div class="card"><span class="tag" data-c="kaedah.4">Kuantitatif</span><h3 class="s" data-c="kaedah.5">Tinjauan &amp; soal selidik</h3><p data-c="kaedah.6">Tinjauan isi rumah dan individu dengan persampelan yang mewakili populasi.</p><div class="fit" data-c="kaedah.7">Sesuai untuk: mengukur skala dan trend</div></div>
+<div class="card"><span class="tag" data-c="kaedah.8">Kuantitatif</span><h3 class="s" data-c="kaedah.9">Analisis data sekunder</h3><p data-c="kaedah.10">Analisis statistik rasmi seperti data DOSM, BNM dan pangkalan data antarabangsa.</p><div class="fit" data-c="kaedah.11">Sesuai untuk: perbandingan antara negeri dan tahun</div></div>
+<div class="card"><span class="tag" data-c="kaedah.12">Kuantitatif</span><h3 class="s" data-c="kaedah.13">Pemodelan ekonomi</h3><p data-c="kaedah.14">Model ekonometrik dan simulasi untuk menganggar kesan sesuatu dasar.</p><div class="fit" data-c="kaedah.15">Sesuai untuk: menilai pilihan dasar sebelum dilaksana</div></div>
+<div class="card"><span class="tag" data-c="kaedah.16">Kualitatif</span><h3 class="s" data-c="kaedah.17">Temu bual mendalam</h3><p data-c="kaedah.18">Temu bual dengan rakyat, pakar dan pihak berkepentingan.</p><div class="fit" data-c="kaedah.19">Sesuai untuk: memahami sebab di sebalik angka</div></div>
+<div class="card"><span class="tag" data-c="kaedah.20">Kualitatif</span><h3 class="s" data-c="kaedah.21">Perbincangan kumpulan fokus</h3><p data-c="kaedah.22">Sesi berkumpulan untuk meneroka pandangan dan pengalaman komuniti.</p><div class="fit" data-c="kaedah.23">Sesuai untuk: menguji cadangan dasar dengan komuniti</div></div>
+<div class="card"><span class="tag" data-c="kaedah.24">Kaedah campuran</span><h3 class="s" data-c="kaedah.25">Analisis &amp; semakan dasar</h3><p data-c="kaedah.26">Semakan dokumen dasar, kajian kes dan analisis kos-faedah.</p><div class="fit" data-c="kaedah.27">Sesuai untuk: menilai dasar sedia ada</div></div>
+</div>
+<div class="stages"><div><div class="code mono sec" data-c="kaedah.28">PERINGKAT 1</div><h3 data-c="kaedah.29">Rangka soalan</h3><p data-c="kaedah.30">Soalan dasar dibentuk bersama pakar dan pihak berkepentingan.</p></div><div><div class="code mono sec" data-c="kaedah.31">PERINGKAT 2</div><h3 data-c="kaedah.32">Pilih kaedah</h3><p data-c="kaedah.33">Gabungan kaedah dipilih mengikut soalan dan data yang ada.</p></div><div><div class="code mono sec" data-c="kaedah.34">PERINGKAT 3</div><h3 data-c="kaedah.35">Analisis &amp; semak</h3><p data-c="kaedah.36">Dapatan disemak oleh rakan penyelidik sebelum diterbitkan.</p></div><div><div class="code mono sec" data-c="kaedah.37">PERINGKAT 4</div><h3 data-c="kaedah.38">Cadangan dasar</h3><p data-c="kaedah.39">Laporan dan ringkasan dasar dikongsi kepada pembuat dasar dan umum.</p></div></div>
+</div></section>
+<section class="alt" id="penerbitan"><div class="wrap"><div class="sec" data-c="penerbitan.1">§4 PENERBITAN</div><h2 data-c="penerbitan.2">Penerbitan terkini</h2>
+<p class="sub" data-c="penerbitan.3">Senarai di bawah ialah contoh. Gantikan dengan laporan sebenar INDEC.</p>
+
+<div class="tabs" id="tabs"><button class="on" data-c="">Semua</button><button data-c="Ekonomi">Ekonomi</button><button data-c="Pendidikan">Pendidikan</button><button data-c="Alam Sekitar">Alam Sekitar</button></div>
+<div class="tools"><input id="q" placeholder="Cari tajuk atau penulis…"/>
+</div>
+<div id="list"><div class="empty">Memuatkan…</div></div>
+</div></section>
+<section id="sertai"><div class="wrap"><div class="sec" data-c="sertai.1">§5 SERTAI KAMI</div><h2 data-c="sertai.2">Bersama memperkasa negara</h2>
+<p class="sub" data-c="sertai.3">Ada beberapa cara untuk menyumbang kepada kajian INDEC.</p>
+<div class="cards">
+<div class="card"><h3 class="s" data-c="sertai.4">Sukarelawan lapangan</h3><p data-c="sertai.5" style="margin:0">Bantu kutipan data tinjauan dan temu bual di kawasan anda.</p></div>
+<div class="card"><h3 class="s" data-c="sertai.6">Penyelidik bersekutu</h3><p data-c="sertai.7" style="margin:0">Ahli akademik, pelajar pascasiswazah dan profesional yang ingin bekerjasama dalam projek.</p></div>
+<div class="card"><h3 class="s" data-c="sertai.8">Rakan strategik</h3><p data-c="sertai.9" style="margin:0">Universiti, agensi kerajaan, syarikat dan NGO yang ingin membiayai atau berkongsi data.</p></div></div>
+<div class="donate"><h3 data-c="sertai.10" style="margin-bottom:8px">Sumbangan kepada kajian</h3><p data-c="sertai.11" style="margin:0 0 8px;color:#c9dde1">Sumbangan anda membiayai kerja lapangan, perisian analisis dan penerbitan percuma.</p><ul style="padding-left:18px"><li data-c="sertai.12">RM50 menampung kos 10 borang tinjauan lapangan</li><li data-c="sertai.13">RM200 membiayai sehari kerja lapangan seorang enumerator</li></ul><code data-c="sertai.14">CONTOH: Bank [nama bank] · No. akaun [nombor akaun]</code></div><div class="card" style="margin-top:20px"><h3 class="s" data-c="sertai.15">Mohon menjadi sukarelawan</h3><p data-c="sertai.16" style="margin:0 0 14px">Isi borang di bahagian Hubungi dan pilih “Sukarelawan” sebagai tujuan. Kami akan menghubungi anda untuk sesi taklimat.</p><a class="btn p" data-c="sertai.17" href="#hubungi">Isi borang</a></div>
+</div></section>
+<section class="alt" id="hubungi"><div class="wrap"><div class="sec" data-c="hubungi.1">§6 HUBUNGI</div><h2 data-c="hubungi.2">Hubungi kami</h2>
+<p class="sub" data-c="hubungi.3">Untuk pertanyaan media, cadangan kajian atau kerjasama.</p>
+<div class="two"><div class="cl"><dl><div><dt>Emel</dt><dd data-c="hubungi.4">indecmalaysia@indecmalaysia.com</dd></div><div><dt>Telefon</dt><dd data-c="hubungi.5">+6019-924 0296</dd></div><div><dt>Alamat</dt><dd data-c="hubungi.6">No 18 Jln Pinggiran Putra, Kajang, Selangor</dd></div><div><dt>Waktu pejabat</dt><dd data-c="hubungi.7">Isnin hingga Jumaat, 9.00 pagi hingga 5.00 petang</dd></div><div><dt>No. pendaftaran</dt><dd data-c="hubungi.8">PPM-000-00-00000000</dd></div></dl></div>
+<div class="cf" id="cf"><label>Nama<input id="c-n"/></label><label>Emel<input id="c-e" type="email"/></label>
+<label>Tujuan<select id="c-t"><option>Pertanyaan umum</option><option>Cadangan topik kajian</option><option>Sukarelawan</option><option>Kerjasama strategik</option><option>Media</option></select></label>
+<label>Mesej<textarea id="c-m" rows="4"></textarea></label><button class="btn p" id="c-b" type="button">Hantar mesej</button></div></div>
+</div></section>
+<footer><div class="wrap"><img alt="INDEC – Empowering Nation" src="images/logo-white.png"/><a href="admin.html" style="color:#a9c5cb;font-size:12px">Admin</a><span data-c="footer.1">© 2026 Insight Development Centre (INDEC). Pertubuhan berdaftar di bawah Akta Pertubuhan 1966.</span></div></footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var cfg=window.INDEC_CONFIG||{},sb=null,papers=[];
+if(window.supabase&&cfg.SUPABASE_URL&&cfg.SUPABASE_URL.indexOf('GANTI')<0)sb=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY);
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function render(){
+  var q=$('q').value.toLowerCase(),c=window.__cat||'',box=$('list');
+  var rows=papers.filter(function(p){return (!c||p.category===c)&&(!q||((p.title||'')+' '+(p.ref_code||'')).toLowerCase().indexOf(q)>-1)});
+  if(!rows.length){box.innerHTML='<div class="empty">Tiada penerbitan ditemui.</div>';return}
+  box.innerHTML=rows.map(function(p){
+    var link=(sb&&p.file_path)?'<div class="acts"><a href="'+esc(sb.storage.from('papers').getPublicUrl(p.file_path).data.publicUrl)+'" target="_blank" rel="noopener">Baca</a></div>':'';
+    return '<div class="paper"><div><span class="meta">'+esc(p.ref_code||'')+(p.published_on?' · '+esc(p.published_on):'')+'</span><h4>'+esc(p.title)+'</h4>'+(p.abstract?'<p>'+(p.doc_type?esc(p.doc_type)+' · ':'')+esc(p.abstract)+'</p>':'')+'<div style="margin-top:8px"><span class="tag">'+esc(p.category)+'</span></div></div>'+link+'</div>';
+  }).join('');
+}
+$('q').oninput=render;
+var tabs=$('tabs');
+tabs.onclick=function(e){var b=e.target.closest('button');if(!b)return;
+  [].forEach.call(tabs.children,function(x){x.classList.toggle('on',x===b)});
+  window.__cat=b.dataset.c;render()};
+async function load(){
+  if(!sb){$('list').innerHTML='<div class="empty">Laman belum disambungkan ke Supabase. Semak config.js.</div>';return}
+  var r=await Promise.all([sb.from('site_content').select('key,value'),sb.from('papers').select('*').order('created_at',{ascending:false})]);
+  (r[0].data||[]).forEach(function(row){
+    var el=document.querySelector('[data-c="'+row.key+'"]');if(!el)return;
+    if(row.value==='')el.style.display='none';else el.textContent=row.value});
+  papers=r[1].data||[];render();
+}
+$('c-b').onclick=async function(){
+  var g=function(i){return $(i).value.trim()},m=$('c-m');
+  var out=document.getElementById('cmsg');
+  if(!out){out=document.createElement('div');out.id='cmsg';$('c-b').after(out)}
+  if(!g('c-m')){out.textContent='Sila tulis mesej.';return}
+  if(!sb){out.textContent='Borang belum aktif.';return}
+  $('c-b').disabled=true;
+  var r=await sb.from('messages').insert({name:g('c-n'),email:g('c-e'),purpose:$('c-t').value,body:g('c-m')});
+  $('c-b').disabled=false;
+  if(r.error){out.textContent='Gagal menghantar. Cuba lagi.';return}
+  out.textContent='Terima kasih. Mesej anda telah dihantar.';['c-n','c-e','c-m'].forEach(function(i){$(i).value=''})};
+load();
+})();
+</script>
+</body></html>
