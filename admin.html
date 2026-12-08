@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ms"><head><meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>INDEC – Admin</title>
@@ -45,29 +45,29 @@ details .in{padding:0 20px 18px}
 <div class="wrap">
 
 <div id="login" class="box" style="max-width:420px;margin:50px auto">
-<h2>Log masuk admin</h2>
-<label>E-mel<input id="l-e" type="email" autocomplete="username"></label>
-<label>Kata laluan<input id="l-p" type="password" autocomplete="current-password"></label>
-<button class="btn" id="l-b">Log masuk</button> <span class="err" id="l-m"></span>
+<h2>Admin login</h2>
+<label>Email<input id="l-e" type="email" autocomplete="username"></label>
+<label>Password<input id="l-p" type="password" autocomplete="current-password"></label>
+<button class="btn" id="l-b">Log in</button> <span class="err" id="l-m"></span>
 </div>
 
 <div id="app" class="hide">
-<div class="tabs" id="tabs"><button class="on" data-t="content">Kandungan laman</button><button data-t="papers">Penerbitan</button><button data-t="msgs">Mesej</button><button id="out" style="margin-left:auto">Log keluar</button></div>
+<div class="tabs" id="tabs"><button class="on" data-t="content">Site content</button><button data-t="papers">Publications</button><button data-t="msgs">Messages</button><button id="out" style="margin-left:auto">Log out</button></div>
 
-<div id="t-content"><p class="meta">Edit teks laman utama. Kosongkan sesuatu medan untuk menyembunyikan teks itu di laman. Butang “Asal” memulihkan teks asal.</p><div id="secs">Memuatkan…</div></div>
+<div id="t-content"><p class="meta">Edit the text shown on the home page. Clear a field to hide that text on the site. “Reset” restores the original text.</p><div id="secs">Loading…</div></div>
 
 <div id="t-papers" class="hide">
-<div class="box"><h3 id="pf-h">Tambah penerbitan</h3>
-<div class="g2"><label>No. rujukan<input id="p-ref" placeholder="INDEC/2026/05"></label><label>Tarikh terbit<input id="p-date" placeholder="Dis 2026"></label>
-<label>Jenis<select id="p-type"><option>Kertas dasar</option><option>Laporan</option><option>Ringkasan dasar</option><option>Lain-lain</option></select></label>
-<label>Kategori<select id="p-cat"><option>Ekonomi</option><option>Pendidikan</option><option>Alam Sekitar</option></select></label></div>
-<label>Tajuk<input id="p-title"></label>
-<label>Ringkasan<textarea id="p-abs" rows="3"></textarea></label>
-<label>Fail (PDF/DOC, maks 20 MB) <small id="p-fnote">Pilihan</small><input id="p-file" type="file" accept=".pdf,.doc,.docx,.txt"></label>
-<button class="btn" id="p-save">Simpan</button> <button class="btn o hide" id="p-cancel">Batal</button> <span id="p-m"></span></div>
-<div class="box" id="p-list">Memuatkan…</div></div>
+<div class="box"><h3 id="pf-h">Add publication</h3>
+<div class="g2"><label>Reference no.<input id="p-ref" placeholder="INDEC/2026/05"></label><label>Date published<input id="p-date" placeholder="Dec 2026"></label>
+<label>Type<select id="p-type"><option>Policy paper</option><option>Report</option><option>Policy brief</option><option>Other</option></select></label>
+<label>Category<select id="p-cat"><option>Economics</option><option>Education</option><option>Environment</option></select></label></div>
+<label>Title<input id="p-title"></label>
+<label>Summary<textarea id="p-abs" rows="3"></textarea></label>
+<label>File (PDF/DOC, max 20 MB) <small id="p-fnote">Optional</small><input id="p-file" type="file" accept=".pdf,.doc,.docx,.txt"></label>
+<button class="btn" id="p-save">Save</button> <button class="btn o hide" id="p-cancel">Cancel</button> <span id="p-m"></span></div>
+<div class="box" id="p-list">Loading…</div></div>
 
-<div id="t-msgs" class="hide"><div class="box" id="m-list">Memuatkan…</div></div>
+<div id="t-msgs" class="hide"><div class="box" id="m-list">Loading…</div></div>
 </div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -82,7 +82,7 @@ var overrides={},defaults={},papers=[],editId=null,editFile=null,started=false;
 
 $('l-b').onclick=async function(){
   var r=await sb.auth.signInWithPassword({email:$('l-e').value.trim(),password:$('l-p').value});
-  $('l-m').textContent=r.error?'Log masuk gagal.':''};
+  $('l-m').textContent=r.error?'Login failed.':''};
 $('out').onclick=function(){sb.auth.signOut()};
 $('tabs').onclick=function(e){var b=e.target.closest('button[data-t]');if(!b)return;
   [].forEach.call($('tabs').querySelectorAll('button[data-t]'),function(x){x.classList.toggle('on',x===b)});
@@ -93,18 +93,18 @@ async function enter(session){
   $('who').textContent=session?session.user.email:'';
   if(session&&!started){started=true;
     var ok=await sb.rpc('is_admin');
-    if(!ok.data){$('secs').innerHTML='<span class="err">Akaun ini bukan admin. Tambah e-mel ke jadual admins di Supabase.</span>'}
+    if(!ok.data){$('secs').innerHTML='<span class="err">This account is not an admin. Add the email to the admins table in Supabase.</span>'}
     loadContent();loadPapers();loadMsgs()}
   if(!session)started=false}
 sb.auth.getSession().then(function(r){enter(r.data.session)});
 sb.auth.onAuthStateChange(function(_e,s){enter(s)});
 
-/* ---- Kandungan laman ---- */
-var NAMES={utama:'Hero (atas)',tentang:'§1 Tentang kami',bidang:'§2 Bidang kajian',kaedah:'§3 Kaedah kajian',penerbitan:'§4 Penerbitan (tajuk)',sertai:'§5 Sertai kami',hubungi:'§6 Hubungi',footer:'Footer'};
+/* ---- Site content ---- */
+var NAMES={hero:'Hero slider',insights:'Latest insights',about:'Who we are',areas:'Research areas',events:'Events',opinion:'Commentary',contact:'Contact',foot:'Footer'};
 function kind(el){var c=el.className||'';
-  if(el.tagName==='H1'||el.tagName==='H2')return 'Tajuk';if(/^H[34]$/.test(el.tagName))return 'Subtajuk';
-  if(/eyebrow|sec|code|tag/.test(c))return 'Label';if(/btn/.test(c))return 'Butang';if(/fit/.test(c))return 'Sesuai untuk';
-  if(el.tagName==='LI')return 'Senarai';if(el.tagName==='DD')return 'Butiran';return 'Teks'}
+  if(el.tagName==='H1'||el.tagName==='H2')return 'Heading';if(/^H[34]$/.test(el.tagName))return 'Subheading';
+  if(/eyebrow|sec|code|tag|cat|date|by/.test(c))return 'Label';if(/btn/.test(c))return 'Button';if(/fit/.test(c))return 'Fit';
+  if(el.tagName==='LI')return 'List item';if(el.tagName==='DD')return 'Detail';return 'Text'}
 async function loadContent(){
   var r=await Promise.all([fetch('index.html').then(function(x){return x.text()}),sb.from('site_content').select('key,value')]);
   overrides={};(r[1].data||[]).forEach(function(x){overrides[x.key]=x.value});
@@ -117,13 +117,13 @@ async function loadContent(){
     if(!groups[s])return;
     out+='<details data-s="'+s+'"><summary>'+NAMES[s]+'</summary><div class="in">'+groups[s].map(function(f){
       var v=overrides[f.k]!==undefined?overrides[f.k]:defaults[f.k];
-      var long=v.length>70,mod=overrides[f.k]!==undefined?'<span class="mod">DIUBAH</span>':'';
+      var long=v.length>70,mod=overrides[f.k]!==undefined?'<span class="mod">EDITED</span>':'';
       return '<label>'+f.kind+mod+(long?'<textarea data-k="'+f.k+'" rows="3">'+esc(v)+'</textarea>':'<input data-k="'+f.k+'" value="'+esc(v)+'">')+'</label>'}).join('')+
-      '<button class="btn" data-save="'+s+'">Simpan bahagian ini</button> <button class="btn o" data-reset="'+s+'">Asal</button> <span class="ok" data-msg="'+s+'"></span></div></details>'});
+      '<button class="btn" data-save="'+s+'">Save this section</button> <button class="btn o" data-reset="'+s+'">Reset</button> <span class="ok" data-msg="'+s+'"></span></div></details>'});
   $('secs').innerHTML=out}
 $('secs').onclick=async function(e){
   var sv=e.target.dataset.save,rs=e.target.dataset.reset,s=sv||rs;if(!s)return;
-  var box=e.target.closest('details'),msg=box.querySelector('[data-msg]');msg.textContent='Menyimpan…';
+  var box=e.target.closest('details'),msg=box.querySelector('[data-msg]');msg.textContent='Saving…';
   var fields=[].slice.call(box.querySelectorAll('[data-k]')),up=[],del=[];
   fields.forEach(function(f){var k=f.dataset.k;
     if(rs){del.push(k);f.value=defaults[k];return}
@@ -131,48 +131,48 @@ $('secs').onclick=async function(e){
   var err=null;
   if(up.length){var r=await sb.from('site_content').upsert(up);err=r.error}
   if(!err&&del.length){var d=await sb.from('site_content').delete().in('key',del);err=d.error}
-  msg.className=err?'err':'ok';msg.textContent=err?'Gagal menyimpan (adakah anda admin?).':'Disimpan. Muat semula laman untuk lihat.';
+  msg.className=err?'err':'ok';msg.textContent=err?'Could not save (are you an admin?).':'Saved. Reload the site to see it.';
   if(!err){up.forEach(function(x){overrides[x.key]=x.value});del.forEach(function(k){delete overrides[k]})}};
 
 /* ---- Penerbitan ---- */
 async function loadPapers(){
   var r=await sb.from('papers').select('*').order('created_at',{ascending:false});papers=r.data||[];
   $('p-list').innerHTML=papers.length?papers.map(function(p){
-    return '<div class="row"><div><div class="meta">'+esc(p.ref_code||'')+' · '+esc(p.published_on||'')+' · '+esc(p.category)+(p.file_path?' · ada fail':' · tiada fail')+'</div><b>'+esc(p.title)+'</b><p>'+esc(p.doc_type||'')+' · '+esc(p.abstract||'')+'</p></div><div style="white-space:nowrap"><button class="btn o s" data-edit="'+p.id+'">Edit</button> <button class="btn d s" data-del="'+p.id+'">Padam</button></div></div>'}).join(''):'Tiada penerbitan.'}
+    return '<div class="row"><div><div class="meta">'+esc(p.ref_code||'')+' · '+esc(p.published_on||'')+' · '+esc(p.category)+(p.file_path?' · has file':' · no file')+'</div><b>'+esc(p.title)+'</b><p>'+esc(p.doc_type||'')+' · '+esc(p.abstract||'')+'</p></div><div style="white-space:nowrap"><button class="btn o s" data-edit="'+p.id+'">Edit</button> <button class="btn d s" data-del="'+p.id+'">Delete</button></div></div>'}).join(''):'No publications.'}
 function fill(p){editId=p?p.id:null;editFile=p?p.file_path:null;
-  $('p-ref').value=p?p.ref_code||'':'';$('p-date').value=p?p.published_on||'':'';$('p-type').value=p?p.doc_type||'Lain-lain':'Kertas dasar';
-  $('p-cat').value=p?p.category:'Ekonomi';$('p-title').value=p?p.title:'';$('p-abs').value=p?p.abstract||'':'';$('p-file').value='';
-  $('pf-h').textContent=p?'Edit penerbitan':'Tambah penerbitan';$('p-cancel').classList.toggle('hide',!p);
-  $('p-fnote').textContent=p&&p.file_path?'(fail sedia ada kekal jika tidak dipilih)':'Pilihan';
+  $('p-ref').value=p?p.ref_code||'':'';$('p-date').value=p?p.published_on||'':'';$('p-type').value=p?p.doc_type||'Other':'Policy paper';
+  $('p-cat').value=p?p.category:'Economics';$('p-title').value=p?p.title:'';$('p-abs').value=p?p.abstract||'':'';$('p-file').value='';
+  $('pf-h').textContent=p?'Edit publication':'Add publication';$('p-cancel').classList.toggle('hide',!p);
+  $('p-fnote').textContent=p&&p.file_path?'(existing file is kept if none is chosen)':'Optional';
   if(p)window.scrollTo({top:0,behavior:'smooth'})}
 $('p-cancel').onclick=function(){fill(null)};
 $('p-list').onclick=async function(e){
   var ed=e.target.dataset.edit,dl=e.target.dataset.del;
   if(ed)fill(papers.filter(function(p){return p.id===ed})[0]);
-  if(dl){if(!window.confirm('Padam penerbitan ini?'))return;
+  if(dl){if(!window.confirm('Delete this publication?'))return;
     var p=papers.filter(function(x){return x.id===dl})[0];
     var r=await sb.from('papers').delete().eq('id',dl);
     if(!r.error&&p.file_path)await sb.storage.from('papers').remove([p.file_path]);loadPapers()}};
 $('p-save').onclick=async function(){
   var m=$('p-m'),t=$('p-title').value.trim(),f=$('p-file').files[0];
-  if(!t){m.className='err';m.textContent='Sila isi tajuk.';return}
-  $('p-save').disabled=true;m.className='ok';m.textContent='Menyimpan…';
+  if(!t){m.className='err';m.textContent='Please enter a title.';return}
+  $('p-save').disabled=true;m.className='ok';m.textContent='Saving…';
   var row={ref_code:$('p-ref').value.trim(),published_on:$('p-date').value.trim(),doc_type:$('p-type').value,category:$('p-cat').value,title:t,abstract:$('p-abs').value.trim()};
   var path=null;
   if(f){path=Date.now()+'-'+f.name.replace(/[^\w.\-]+/g,'_');
     var u=await sb.storage.from('papers').upload(path,f);
-    if(u.error){m.className='err';m.textContent='Gagal muat naik fail.';$('p-save').disabled=false;return}
+    if(u.error){m.className='err';m.textContent='File upload failed.';$('p-save').disabled=false;return}
     row.file_path=path;row.file_name=f.name}
   var r=editId?await sb.from('papers').update(row).eq('id',editId):await sb.from('papers').insert(row);
-  if(r.error){m.className='err';m.textContent='Gagal menyimpan (adakah anda admin?).';if(path)await sb.storage.from('papers').remove([path])}
-  else{if(path&&editFile)await sb.storage.from('papers').remove([editFile]);m.textContent='Disimpan.';fill(null);loadPapers()}
+  if(r.error){m.className='err';m.textContent='Could not save (are you an admin?).';if(path)await sb.storage.from('papers').remove([path])}
+  else{if(path&&editFile)await sb.storage.from('papers').remove([editFile]);m.textContent='Saved.';fill(null);loadPapers()}
   $('p-save').disabled=false};
 
 /* ---- Mesej ---- */
 async function loadMsgs(){
   var r=await sb.from('messages').select('*').order('created_at',{ascending:false});var d=r.data||[];
   $('m-list').innerHTML=d.length?d.map(function(x){
-    return '<div class="row"><div><div class="meta">'+esc(new Date(x.created_at).toLocaleString('ms-MY'))+' · '+esc(x.purpose||'')+'</div><b>'+esc(x.name||'(tiada nama)')+'</b> <span class="meta">'+esc(x.email||'')+'</span><p style="white-space:pre-wrap;color:var(--text)">'+esc(x.body)+'</p></div><div style="white-space:nowrap">'+(x.email?'<a class="btn o s" style="text-decoration:none;display:inline-block" href="mailto:'+esc(x.email)+'">Balas</a> ':'')+'<button class="btn d s" data-md="'+x.id+'">Padam</button></div></div>'}).join(''):'Tiada mesej.'}
-$('m-list').onclick=async function(e){var id=e.target.dataset.md;if(!id||!window.confirm('Padam mesej ini?'))return;await sb.from('messages').delete().eq('id',id);loadMsgs()};
+    return '<div class="row"><div><div class="meta">'+esc(new Date(x.created_at).toLocaleString('en-GB'))+' · '+esc(x.purpose||'')+'</div><b>'+esc(x.name||'(no name)')+'</b> <span class="meta">'+esc(x.email||'')+'</span><p style="white-space:pre-wrap;color:var(--text)">'+esc(x.body)+'</p></div><div style="white-space:nowrap">'+(x.email?'<a class="btn o s" style="text-decoration:none;display:inline-block" href="mailto:'+esc(x.email)+'">Reply</a> ':'')+'<button class="btn d s" data-md="'+x.id+'">Delete</button></div></div>'}).join(''):'No messages.'}
+$('m-list').onclick=async function(e){var id=e.target.dataset.md;if(!id||!window.confirm('Delete this message?'))return;await sb.from('messages').delete().eq('id',id);loadMsgs()};
 })();
 </script></body></html>
