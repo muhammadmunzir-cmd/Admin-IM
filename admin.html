@@ -100,7 +100,7 @@ sb.auth.getSession().then(function(r){enter(r.data.session)});
 sb.auth.onAuthStateChange(function(_e,s){enter(s)});
 
 /* ---- Site content ---- */
-var NAMES={hero:'Hero slider',insights:'Latest insights',about:'Who we are',areas:'Research areas',events:'Events',opinion:'Commentary',contact:'Contact',foot:'Footer'};
+var NAMES={top:'Hero slider',who:'Who we are',res:'Research',pub:'Publications (featured finding)',get:'Get involved & contact',ftr:'Footer'};
 function kind(el){var c=el.className||'';
   if(el.tagName==='H1'||el.tagName==='H2')return 'Heading';if(/^H[34]$/.test(el.tagName))return 'Subheading';
   if(/eyebrow|sec|code|tag|cat|date|by/.test(c))return 'Label';if(/btn/.test(c))return 'Button';if(/fit/.test(c))return 'Fit';
